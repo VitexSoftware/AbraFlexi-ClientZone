@@ -22,12 +22,6 @@ class MCPRackServer extends \ClientZone\SaasOrderPlugin
 {
     public const CODE_PREFIX = 'MCP-';
     public const EXT_PREFIX = 'ext:mcprack:server:';
-    public const CONTRACT_TYPE = 'MCPRACK';
-
-    /**
-     * Useless without the product itself: it is added to the cart when the customer does not have it.
-     */
-    public ?string $requires = 'MCPRack';
 
     public function __construct()
     {

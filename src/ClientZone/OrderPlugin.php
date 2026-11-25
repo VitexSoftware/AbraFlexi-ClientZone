@@ -45,23 +45,10 @@ abstract class OrderPlugin extends \Ease\Sand
     public bool $catalogOnly = false;
 
     /**
-     * Service (order plugin name) the customer must have, or order together with this one.
-     */
-    public ?string $requires = null;
-
-    /**
      * When set, offer this plugin only to customers with matching ext:prefix ID.
      * Examples: ipex, subreg.
      */
     public ?string $reqExtPrefix = null;
-
-    /**
-     * Does the customer already have the required service?
-     */
-    public function hasRequired(): bool
-    {
-        return $this->requires === null;
-    }
 
     /**
      * Does a catalog-only plugin sell the product of this code?

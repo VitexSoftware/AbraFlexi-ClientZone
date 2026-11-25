@@ -18,39 +18,54 @@ namespace ClientZone;
 /**
  * Products that cannot be ordered without another one (an MCP server without MCPRACK,
  * an application without MultiFlexi): the required product is added to the cart.
+ *
+ * What requires what is given by the accessories in AbraFlexi, see ProductAccessories.
  */
 final class CartDependencies
 {
+    /**
+     * A required product may require another one; more levels than this are a mistake in the data.
+     */
+    private const MAX_DEPTH = 5;
+
     private function __construct()
     {
     }
 
     /**
-     * Required services that are neither in the cart nor owned by the customer.
+     * Required products that are neither in the cart nor used by the customer.
      *
      * @param array<int|string, array<string, mixed>> $cart
-     * @param array<string, OrderPlugin>              $plugins
+     * @param callable(string): array<int, string>     $requiredBy products required by a product
+     * @param callable(string): bool                   $uses       does the customer use the product?
      *
-     * @return array<int, string> service names
+     * @return array<int, string> pricelist codes
      */
-    public static function missing(array $cart, array $plugins): array
+    public static function missing(array $cart, callable $requiredBy, callable $uses): array
     {
-        $services = array_column($cart, 'service');
-        $missing = [];
+        $codes = [];
 
-        foreach (array_unique($services) as $service) {
-            $plugin = $plugins[$service] ?? null;
+        foreach ($cart as $item) {
+            $code = Searcher::plainCode(urldecode((string) ($item['cenik'] ?? '')));
 
-            if ($plugin === null || $plugin->requires === null || \in_array($plugin->requires, $services, true)) {
-                continue;
-            }
-
-            if (!\in_array($plugin->requires, $missing, true) && !$plugin->hasRequired()) {
-                $missing[] = $plugin->requires;
+            if ($code !== '') {
+                $codes[mb_strtoupper($code)] = $code;
             }
         }
 
-        return $missing;
+        $missing = [];
+
+        foreach ($codes as $code) {
+            foreach ($requiredBy($code) as $required) {
+                $key = mb_strtoupper($required);
+
+                if (!isset($codes[$key]) && !isset($missing[$key]) && !$uses($required)) {
+                    $missing[$key] = $required;
+                }
+            }
+        }
+
+        return array_values($missing);
     }
 
     /**
@@ -60,22 +75,50 @@ final class CartDependencies
      */
     public static function complete(): bool
     {
-        $missing = self::missing((array) ($_SESSION['cart'] ?? []), OrderItem::findPlugins());
+        $accessories = new ProductAccessories();
+        $contracts = new CustomerContracts();
+        $wasComplete = true;
 
-        foreach ($missing as $service) {
-            $required = new OrderItem(['service' => $service]);
+        for ($depth = 0; $depth < self::MAX_DEPTH; ++$depth) {
+            $missing = self::missing((array) ($_SESSION['cart'] ?? []), $accessories->requiredBy(...), $contracts->uses(...));
 
-            if ($required->checkInput()) {
-                $required->addToCart();
-                $required->addStatusMessage(sprintf(
-                    _('%s is required by an item in the cart and was added'),
-                    $required->getServicePlugin()->name,
-                ), 'info');
-            } else {
-                $required->addStatusMessage(sprintf(_('Required product %s cannot be ordered'), $service), 'error');
+            if ($missing === []) {
+                break;
+            }
+
+            $wasComplete = false;
+            $added = 0;
+
+            foreach ($missing as $code) {
+                $added += self::add($code) ? 1 : 0;
+            }
+
+            if ($added === 0) {
+                break;
             }
         }
 
-        return $missing === [];
+        return $wasComplete;
+    }
+
+    /**
+     * Put one piece of the product to the cart.
+     */
+    private static function add(string $code): bool
+    {
+        // "Service" or "Service&kod=CODE", as the links of the catalog have it
+        parse_str('service='.ProductDetail::serviceOf($code), $order);
+        $item = new OrderItem($order + ['count' => 1]);
+
+        if (!$item->checkInput()) {
+            $item->addStatusMessage(sprintf(_('Required product %s cannot be ordered'), $code), 'error');
+
+            return false;
+        }
+
+        $item->addToCart();
+        $item->addStatusMessage(sprintf(_('%s is required by an item in the cart and was added'), (string) $item->cenik->getDataValue('nazev')), 'info');
+
+        return true;
     }
 }

@@ -173,8 +173,59 @@ class ProductDetail
                 static fn (string $label): string => Searcher::plainCode($label),
                 explode(',', (string) ($row['stitky'] ?? '')),
             ))),
-            'service' => Searcher::orderService($kod, array_map(static fn (array $p): string => $p['service'], $plugins)),
+            'service' => self::serviceOf($kod),
         ];
+    }
+
+    /**
+     * Names of the products the shop sells; the others are left out.
+     *
+     * Read at once: a product may have a hundred accessories.
+     *
+     * @param array<int, string> $codes
+     *
+     * @return array<string, string> name by code, sorted by name
+     */
+    public static function names(array $codes): array
+    {
+        $names = [];
+        $clean = array_unique(array_filter(array_map(self::sanitizeCode(...), $codes), static fn (string $code): bool => $code !== ''));
+
+        foreach (array_chunk($clean, 40) as $chunk) {
+            $pricer = new \AbraFlexi\Cenik();
+            $pricer->throwException = false;
+            $rows = $pricer->getColumnsFromAbraFlexi(['id', 'kod', 'nazev'], [self::conditionAny($chunk), 'limit' => 0]);
+
+            foreach (\is_array($rows) ? $rows : [] as $row) {
+                if (\is_array($row) && !empty($row['kod'])) {
+                    $names[(string) $row['kod']] = (string) ($row['nazev'] ?? $row['kod']);
+                }
+            }
+        }
+
+        asort($names, \SORT_NATURAL | \SORT_FLAG_CASE);
+
+        return $names;
+    }
+
+    /**
+     * AbraFlexi filter of several items sold by the shop.
+     *
+     * @param array<int, string> $cleanCodes sanitized codes (see sanitizeCode)
+     */
+    public static function conditionAny(array $cleanCodes): string
+    {
+        $labels = array_map(static fn (string $label): string => "stitky = 'code:".$label."'", Searcher::CATALOG_LABELS);
+
+        return "kod in ('".implode("','", $cleanCodes)."') and ".implode(' and ', $labels);
+    }
+
+    /**
+     * Service (order form parameter) that orders the product.
+     */
+    public static function serviceOf(string $code): string
+    {
+        return Searcher::orderService($code, array_map(static fn (array $p): string => $p['service'], self::plugins()));
     }
 
     /**

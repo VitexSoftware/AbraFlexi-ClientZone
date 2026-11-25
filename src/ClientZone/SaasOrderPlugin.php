@@ -20,7 +20,8 @@ namespace ClientZone;
  *
  * One plugin sells many pricelist items, recognized by the prefix of their code and by
  * their external id (both given by the VSAnsible playbook abraflexi-app-pricelist.yml).
- * The addition is activated after the payment.
+ * The addition is activated after the payment. The base product it needs is given by
+ * the accessories in AbraFlexi (ProductAccessories).
  */
 abstract class SaasOrderPlugin extends OrderPlugin
 {
@@ -33,11 +34,6 @@ abstract class SaasOrderPlugin extends OrderPlugin
      * Prefix of the external id of the pricelist items sold.
      */
     public const EXT_PREFIX = '';
-
-    /**
-     * Contract type of the base product the addition belongs to.
-     */
-    public const CONTRACT_TYPE = '';
 
     public ?string $billing = BillingKind::RECURRING;
 
@@ -134,14 +130,6 @@ abstract class SaasOrderPlugin extends OrderPlugin
     }
 
     /**
-     * The customer has the base product when a contract of its type is active.
-     */
-    public function hasRequired(): bool
-    {
-        return $this->activeContracts() !== [];
-    }
-
-    /**
      * Is the product waiting in the cart already?
      *
      * @param array<int|string, array<string, mixed>> $cart
@@ -172,60 +160,12 @@ abstract class SaasOrderPlugin extends OrderPlugin
             return false;
         }
 
-        foreach ($this->activeContracts() as $contractId) {
-            $rows = (new \AbraFlexi\SmlouvaPolozka())->getColumnsFromAbraFlexi(['id', 'platiDoData'], [
-                'smlouva' => $contractId,
-                'cenik' => \AbraFlexi\Functions::code($code),
-            ]);
+        if ((new CustomerContracts())->hasItem($code)) {
+            $this->addStatusMessage(sprintf(_('You already use %s'), $code), 'warning');
 
-            foreach (\is_array($rows) ? $rows : [] as $row) {
-                if (self::isValidUntil($row['platiDoData'] ?? null)) {
-                    $this->addStatusMessage(sprintf(_('You already use %s'), $code), 'warning');
-
-                    return false;
-                }
-            }
+            return false;
         }
 
         return true;
-    }
-
-    /**
-     * Ids of the active contracts of the customer for the base product.
-     *
-     * @return array<int, int>
-     */
-    private function activeContracts(): array
-    {
-        $user = \Ease\Shared::user();
-        $customer = $user instanceof Customer ? $user->getAdresar()->getMyKey() : null;
-
-        if (empty($customer)) {
-            return [];
-        }
-
-        $rows = (new \AbraFlexi\Smlouva())->getColumnsFromAbraFlexi(['id', 'smlouvaDo'], [
-            'firma' => $customer,
-            'typSml' => \AbraFlexi\Functions::code(static::CONTRACT_TYPE),
-        ]);
-        $active = [];
-
-        foreach (\is_array($rows) ? $rows : [] as $row) {
-            if (self::isValidUntil($row['smlouvaDo'] ?? null)) {
-                $active[] = (int) $row['id'];
-            }
-        }
-
-        return $active;
-    }
-
-    /**
-     * Is the date empty (no end) or not over yet?
-     */
-    private static function isValidUntil(mixed $until): bool
-    {
-        $day = $until instanceof \DateTimeInterface ? $until->format('Y-m-d') : substr((string) $until, 0, 10);
-
-        return $day === '' || $day >= date('Y-m-d');
     }
 }

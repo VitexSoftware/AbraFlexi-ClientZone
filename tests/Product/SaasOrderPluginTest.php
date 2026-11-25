@@ -15,7 +15,6 @@ declare(strict_types=1);
 
 namespace Test\ClientZone\Product;
 
-use ClientZone\CartDependencies;
 use ClientZone\OrderItem;
 use ClientZone\orderplugins\MCPRackServer;
 use ClientZone\orderplugins\MultiFlexiApp;
@@ -55,24 +54,6 @@ class SaasOrderPluginTest extends TestCase
         $this->assertSame('MCPRackServer&kod=MCP-X', OrderItem::catalogService('MCP-X', $plugins));
         $this->assertSame('Common&kod=MFAPP-LITE', OrderItem::catalogService('MFAPP-LITE', $plugins));
         $this->assertSame('Common&kod=MF-X', OrderItem::catalogService('MF-X', []));
-    }
-
-    public function testRequiredProductIsMissingOnlyWhenNeeded(): void
-    {
-        // Nobody is signed in, so no contract exists
-        \Ease\Shared::user(new \Ease\Anonym());
-        $plugins = OrderItem::findPlugins();
-        $app = ['service' => 'MultiFlexiApp', 'cenik' => 'code:MF-X'];
-        $server = ['service' => 'MCPRackServer', 'cenik' => 'code:MCP-X'];
-
-        $this->assertSame([], CartDependencies::missing([], $plugins));
-        $this->assertSame([], CartDependencies::missing([['service' => 'Common']], $plugins));
-        $this->assertSame(['MultiFlexi'], CartDependencies::missing([$app, $app], $plugins));
-        $this->assertSame(['MCPRack'], CartDependencies::missing([$server], $plugins));
-        $this->assertSame(['MultiFlexi', 'MCPRack'], CartDependencies::missing([$app, $server], $plugins));
-        $this->assertSame([], CartDependencies::missing([$app, ['service' => 'MultiFlexi']], $plugins));
-        // MCPRACK does not replace MultiFlexi
-        $this->assertSame(['MultiFlexi'], CartDependencies::missing([$app, ['service' => 'MCPRack']], $plugins));
     }
 
     public function testInCart(): void

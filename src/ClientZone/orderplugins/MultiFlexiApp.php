@@ -22,12 +22,6 @@ class MultiFlexiApp extends \ClientZone\SaasOrderPlugin
 {
     public const CODE_PREFIX = 'MF-';
     public const EXT_PREFIX = 'ext:multiflexi:app:';
-    public const CONTRACT_TYPE = 'MULTIFLEXI';
-
-    /**
-     * Useless without the product itself: it is added to the cart when the customer does not have it.
-     */
-    public ?string $requires = 'MultiFlexi';
 
     public function __construct()
     {

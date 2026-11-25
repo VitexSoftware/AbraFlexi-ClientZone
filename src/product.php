@@ -73,6 +73,15 @@ if ($product['description'] !== '') {
     $right->addItem(new \Ease\Html\PTag(nl2br(htmlspecialchars($product['description']))));
 }
 
+// Relations to other products (AbraFlexi accessories)
+$accessories = new ProductAccessories();
+$mains = $accessories->mainsOf($product['code']);
+$extensions = $accessories->accessoriesOf($product['code']);
+
+if ($mains !== [] || $extensions !== []) {
+    $right->addItem(new ui\RelatedProducts($mains, $extensions, ProductDetail::names([...array_map(strval(...), array_keys($mains)), ...$extensions])));
+}
+
 // How the order goes on: a proforma invoice is issued for goods, fees and for what a plugin provisions
 $plugins = ProductDetail::plugins();
 $proforma = isset($plugins[$product['code']]) || $product['stockType'] !== 'typZasoby.sluzba';

@@ -2870,3 +2870,36 @@ msgstr "Zatím nebyla odeslána žádná upomínka."
 #: src/ClientZone/InvoiceLister.php:27 src/ClientZone/OrderLister.php:27
 msgid "Document type"
 msgstr "Typ dokladu"
+
+msgid "Accessory of"
+msgstr "Příslušenství k produktu"
+
+msgid "Accessories"
+msgstr "Příslušenství"
+
+msgid "It cannot be ordered alone. We add the product to your cart if you do not use it yet."
+msgstr "Nelze objednat samostatně. Pokud produkt ještě nepoužíváte, přidáme ho do košíku."
+
+msgid "Application for MultiFlexi"
+msgstr "Aplikace pro MultiFlexi"
+
+msgid "MCP server for MCPRACK"
+msgstr "MCP server pro MCPRACK"
+
+msgid "%s is required by an item in the cart and was added"
+msgstr "%s vyžaduje jiná položka v košíku, proto byl přidán"
+
+msgid "Required product %s cannot be ordered"
+msgstr "Povinný produkt %s nelze objednat"
+
+msgid "%s is already in the cart"
+msgstr "%s už je v košíku"
+
+msgid "You already use %s"
+msgstr "%s už používáte"
+
+msgid "Product %s cannot be ordered"
+msgstr "Produkt %s nelze objednat"
+
+msgid "The application will be activated after payment"
+msgstr "Aplikace bude aktivována po zaplacení"
