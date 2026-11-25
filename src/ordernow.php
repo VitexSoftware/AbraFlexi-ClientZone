@@ -14,6 +14,13 @@ require_once 'includes/Init.php';
 
 $oPage->onlyForCustomer('login.php', _('Please sign in to finish your order'));
 
+// The customer must see the price of what was added before ordering
+if (!CartDependencies::complete()) {
+    $oPage->redirect('cart.php');
+
+    exit;
+}
+
 $oPage->addToHeader(new ui\PageTop(_('Order')));
 
 $order = new Order($_SESSION['cart'] ?? []);

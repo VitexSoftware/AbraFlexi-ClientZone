@@ -40,10 +40,36 @@ abstract class OrderPlugin extends \Ease\Sand
     public $fields = [];
 
     /**
+     * Ordered from the catalog by the product code ("kod"), not chosen in the order form.
+     */
+    public bool $catalogOnly = false;
+
+    /**
+     * Service (order plugin name) the customer must have, or order together with this one.
+     */
+    public ?string $requires = null;
+
+    /**
      * When set, offer this plugin only to customers with matching ext:prefix ID.
      * Examples: ipex, subreg.
      */
     public ?string $reqExtPrefix = null;
+
+    /**
+     * Does the customer already have the required service?
+     */
+    public function hasRequired(): bool
+    {
+        return $this->requires === null;
+    }
+
+    /**
+     * Does a catalog-only plugin sell the product of this code?
+     */
+    public function sells(string $code): bool
+    {
+        return $this->productCode !== null && $this->productCode === $code;
+    }
 
     /**
      * Add product fields to the order form.

@@ -62,6 +62,10 @@ class OrderFormHtml extends \Ease\TWB5\Form
         $user = \Ease\Shared::user();
 
         foreach ($this->order->plugins as $className => $itemclass) {
+            if ($itemclass->catalogOnly && $className !== $this->order->getDataValue('service')) {
+                continue;
+            }
+
             if (!empty($itemclass->reqExtPrefix)) {
                 // VoIP / Subreg credit: only for signed-in customers with matching ext ID
                 if (!($user instanceof \ClientZone\Customer)) {

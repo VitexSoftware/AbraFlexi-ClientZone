@@ -50,7 +50,7 @@ class AdminPricelist extends \Ease\TWB5\Panel
                 if (array_key_exists($item['kod'], $orderable)) {
                     $item['service'] = $orderable[$item['kod']];
                 } else {
-                    $item['service'] = 'Common&kod='.$item['kod'];
+                    $item['service'] = \ClientZone\OrderItem::catalogService((string) $item['kod'], $order->plugins);
                 }
 
                 $this->addItem($this->pricelistRow($item));

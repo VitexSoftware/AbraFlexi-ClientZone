@@ -2,3 +2,5 @@ src/ClientZone/orderplugins/WebHosting.php	usr/share/abraflexi-clientzone/Client
 src/ClientZone/orderplugins/MailHosting.php	usr/share/abraflexi-clientzone/ClientZone/orderplugins
 src/ClientZone/orderplugins/MultiFlexi.php	usr/share/abraflexi-clientzone/ClientZone/orderplugins
 src/ClientZone/orderplugins/MCPRack.php	usr/share/abraflexi-clientzone/ClientZone/orderplugins
+src/ClientZone/orderplugins/MultiFlexiApp.php	usr/share/abraflexi-clientzone/ClientZone/orderplugins
+src/ClientZone/orderplugins/MCPRackServer.php	usr/share/abraflexi-clientzone/ClientZone/orderplugins

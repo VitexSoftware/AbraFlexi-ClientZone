@@ -70,7 +70,7 @@ class Pricelist extends \Ease\Html\DivTag
             if (array_key_exists($item['kod'], $orderable)) {
                 $item['service'] = $orderable[$item['kod']];
             } else {
-                $item['service'] = 'Common&kod='.$item['kod'];
+                $item['service'] = \ClientZone\OrderItem::catalogService((string) $item['kod'], $order->plugins);
             }
             $item['billing'] = $pluginBilling[$item['kod']] ?? null;
             $grid->addItem($this->productCard($item));

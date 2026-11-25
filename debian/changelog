@@ -1,3 +1,12 @@
+abraflexi-clientzone (2.12.0) unstable; urgency=medium
+
+  * Order plugins MultiFlexiApp and MCPRackServer: applications of MultiFlexi and
+    MCP servers of MCPRACK are ordered from the catalog.
+  * An order plugin may require another product, which is added to the cart
+    unless the customer already has it.
+
+ -- vitex <info@vitexsoftware.cz>  Wed, 25 Nov 2026 03:10:00 +0100
+
 abraflexi-clientzone (2.11.0) unstable; urgency=medium
 
   * Spoje.Net specific features are installed from separate packages:

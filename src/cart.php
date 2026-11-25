@@ -24,6 +24,9 @@ if ($delete !== null && isset($_SESSION['cart'][$delete])) {
     exit;
 }
 
+// Also after a removal: the required product stays while something in the cart needs it
+CartDependencies::complete();
+
 $oPage->addToHeader(new ui\PageTop(_('Cart')));
 $oPage->container->addItem(new ui\CartForm($_SESSION['cart'] ?? []));
 $oPage->addItem(new ui\PageBottom());

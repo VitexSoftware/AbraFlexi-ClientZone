@@ -18,6 +18,7 @@ $order = new OrderItem($_REQUEST);
 
 if ($order->checkInput()) {
     $order->addToCart();
+    CartDependencies::complete();
     $oPage->redirect('cart.php');
     exit;
 }

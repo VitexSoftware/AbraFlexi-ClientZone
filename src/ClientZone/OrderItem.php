@@ -120,6 +120,22 @@ class OrderItem extends \AbraFlexi\RW
     }
 
     /**
+     * Service (order form parameter) of a product nobody sells under its own code.
+     *
+     * @param array<string, OrderPlugin> $plugins
+     */
+    public static function catalogService(string $code, array $plugins): string
+    {
+        foreach ($plugins as $pluginName => $plugin) {
+            if ($plugin->catalogOnly && $plugin->sells($code)) {
+                return $pluginName.'&kod='.rawurlencode($code);
+            }
+        }
+
+        return 'Common&kod='.rawurlencode($code);
+    }
+
+    /**
      * Check order input
      *
      * @return boolean
@@ -145,8 +161,16 @@ class OrderItem extends \AbraFlexi\RW
             return false;
         }
 
-        if ($service === 'Common') {
+        $catalogOnly = isset($this->plugins[$service]) && $this->plugins[$service]->catalogOnly;
+
+        if ($service === 'Common' || $catalogOnly) {
             $code = (string) ($this->getDataValue('kod') ?? '');
+
+            if ($catalogOnly && !$this->plugins[$service]->sells($code)) {
+                $this->addStatusMessage(sprintf(_('Product with code %s does not exist'), $code), 'warning');
+
+                return false;
+            }
         } elseif (isset($this->plugins[$service])) {
             $code = urlencode((string) $this->plugins[$service]->productCode);
         } else {
