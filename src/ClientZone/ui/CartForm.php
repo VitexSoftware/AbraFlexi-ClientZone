@@ -23,7 +23,6 @@ class CartForm extends \Ease\Html\DivTag
         parent::__construct(null, ['class' => 'cz-cart']);
 
         $head = $this->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-catalog-head']));
-        $head->addItem(new \Ease\Html\DivTag(_('Checkout'), ['class' => 'eyebrow']));
         $head->addItem(new \Ease\Html\H2Tag(_('Cart')));
 
         if (!count($cartData)) {
@@ -31,7 +30,7 @@ class CartForm extends \Ease\Html\DivTag
             $empty->addItem(new \Ease\Html\PTag(_('Cart is empty')));
             $empty->addItem(new \Ease\Html\ATag(
                 'index.php#catalog',
-                _('Browse catalog').' <span class="arrow">→</span>',
+                _('Browse catalog'),
                 ['class' => 'btn btn-primary'],
             ));
 
@@ -60,7 +59,7 @@ class CartForm extends \Ease\Html\DivTag
         ));
         $footer->addItem(new \Ease\Html\ATag(
             'ordernow.php',
-            _('Order now').' <span class="arrow">→</span>',
+            _('Order now'),
             ['class' => 'btn btn-glow btn-lg'],
         ));
     }

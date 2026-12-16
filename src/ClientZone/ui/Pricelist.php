@@ -48,7 +48,6 @@ class Pricelist extends \Ease\Html\DivTag
         ]);
 
         $head = $this->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-catalog-head']));
-        $head->addItem(new \Ease\Html\DivTag(_('Our products'), ['class' => 'eyebrow']));
         $head->addItem(new \Ease\Html\H2Tag(_('Catalog')));
         $head->addItem(new \Ease\Html\PTag(
             sprintf(_('%s products'), count($items)),
@@ -133,7 +132,7 @@ class Pricelist extends \Ease\Html\DivTag
                 : 'orderform.php?service='.$item['service'];
             $body->addItem(new \Ease\Html\ATag(
                 $orderUrl,
-                _('Order Now').' <span class="arrow">→</span>',
+                _('Order Now'),
                 ['class' => 'btn btn-primary cz-product-cta'],
             ));
         }

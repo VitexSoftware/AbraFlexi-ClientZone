@@ -19,7 +19,7 @@ class MainPageMenu extends \Ease\Html\DivTag
     {
         parent::__construct(null, ['class' => 'cz-quick-actions']);
         if ($heading !== null && $heading !== '') {
-            $this->addItem(new \Ease\Html\DivTag($heading, ['class' => 'eyebrow']));
+            $this->addItem(new \Ease\Html\H2Tag($heading, ['class' => 'h4']));
         }
         $this->row = $this->addItem(new \Ease\Html\DivTag(null, [
             'class' => 'cz-quick-row',

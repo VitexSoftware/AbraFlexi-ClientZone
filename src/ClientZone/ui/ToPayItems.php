@@ -26,7 +26,6 @@ class ToPayItems extends \Ease\Html\DivTag
         }
 
         $head = $this->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-catalog-head']));
-        $head->addItem(new \Ease\Html\DivTag(_('Payments'), ['class' => 'eyebrow']));
         $head->addItem(new \Ease\Html\H2Tag(_('Orders to pay')));
 
         $grid = $this->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-topay-grid']));

@@ -52,7 +52,6 @@ $brand->addItem(new \Ease\Html\ImgTag(
     \Ease\Shared::appName(),
     ['width' => 56, 'height' => 56, 'class' => 'cz-auth-logo'],
 ));
-$brand->addItem(new \Ease\Html\DivTag(_('Sign In'), ['class' => 'eyebrow']));
 $brand->addItem(new \Ease\Html\H1Tag(\Ease\Shared::appName()));
 $brand->addItem(new \Ease\Html\PTag(
     _('Sign in with your account to order services and manage invoices.'),
@@ -94,7 +93,7 @@ $form->addItem(new \Ease\Html\InputPasswordTag('password', null, [
 ]));
 
 $form->addItem(new \Ease\Html\DivTag(
-    new \Ease\Html\ButtonTag(_('Sign in').' <span class="arrow">→</span>', [
+    new \Ease\Html\ButtonTag(_('Sign in'), [
         'type' => 'submit',
         'class' => 'btn btn-glow btn-lg w-100',
     ]),

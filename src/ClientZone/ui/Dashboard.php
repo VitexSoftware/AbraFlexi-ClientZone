@@ -28,7 +28,6 @@ class Dashboard extends \Ease\Html\DivTag
             || $summary['unpaidReceived'] !== [];
 
         $intro = $this->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-dashboard-intro']));
-        $intro->addItem(new \Ease\Html\DivTag(_('My overview'), ['class' => 'eyebrow']));
         $intro->addItem(new \Ease\Html\H1Tag(
             $summary['companyName'] !== ''
                 ? sprintf(_('Welcome, %s'), $summary['companyName'])
@@ -58,24 +57,24 @@ class Dashboard extends \Ease\Html\DivTag
         $links = $this->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-dashboard-links']));
         $links->addItem(new \Ease\Html\ATag(
             'myinvoices.php',
-            _('All invoices').' <span class="arrow">→</span>',
+            _('All invoices'),
             ['class' => 'btn btn-line'],
         ));
         $links->addItem(new \Ease\Html\ATag(
             'myorders.php',
-            _('All orders').' <span class="arrow">→</span>',
+            _('All orders'),
             ['class' => 'btn btn-line'],
         ));
         if (!empty($summary['isSupplierCustomer'])) {
             $links->addItem(new \Ease\Html\ATag(
                 'myreceivedinvoices.php',
-                _('All received invoices').' <span class="arrow">→</span>',
+                _('All received invoices'),
                 ['class' => 'btn btn-line'],
             ));
         }
         $links->addItem(new \Ease\Html\ATag(
             'index.php#catalog',
-            _('Browse catalog').' <span class="arrow">→</span>',
+            _('Browse catalog'),
             ['class' => 'btn btn-glow'],
         ));
     }
@@ -90,7 +89,6 @@ class Dashboard extends \Ease\Html\DivTag
             'id' => 'unpaid',
         ]));
         $head = $section->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-dashboard-section-head']));
-        $head->addItem(new \Ease\Html\DivTag(_('Action required'), ['class' => 'eyebrow']));
         $head->addItem(new \Ease\Html\H2Tag(_('Unpaid invoices')));
         $head->addItem(new \Ease\Html\PTag(
             sprintf(
@@ -101,7 +99,7 @@ class Dashboard extends \Ease\Html\DivTag
         ));
         $head->addItem(new \Ease\Html\ATag(
             'myinvoices.php',
-            _('All invoices').' <span class="arrow">→</span>',
+            _('All invoices'),
             ['class' => 'cz-dashboard-section-link'],
         ));
 
@@ -204,7 +202,6 @@ class Dashboard extends \Ease\Html\DivTag
             'id' => 'unpaid-received',
         ]));
         $head = $section->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-dashboard-section-head']));
-        $head->addItem(new \Ease\Html\DivTag(_('Awaiting settlement'), ['class' => 'eyebrow']));
         $head->addItem(new \Ease\Html\H2Tag(_('Unpaid received invoices')));
         $head->addItem(new \Ease\Html\PTag(
             sprintf(
@@ -215,7 +212,7 @@ class Dashboard extends \Ease\Html\DivTag
         ));
         $head->addItem(new \Ease\Html\ATag(
             'myreceivedinvoices.php',
-            _('All received invoices').' <span class="arrow">→</span>',
+            _('All received invoices'),
             ['class' => 'cz-dashboard-section-link'],
         ));
 
@@ -292,7 +289,6 @@ class Dashboard extends \Ease\Html\DivTag
             'id' => 'pending-orders',
         ]));
         $head = $section->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-dashboard-section-head']));
-        $head->addItem(new \Ease\Html\DivTag(_('In progress'), ['class' => 'eyebrow']));
         $head->addItem(new \Ease\Html\H2Tag(_('Open orders')));
         $pendingCount = count($summary['pendingOrders']);
         $head->addItem(new \Ease\Html\PTag(
@@ -303,7 +299,7 @@ class Dashboard extends \Ease\Html\DivTag
         ));
         $head->addItem(new \Ease\Html\ATag(
             'myorders.php',
-            _('All orders').' <span class="arrow">→</span>',
+            _('All orders'),
             ['class' => 'cz-dashboard-section-link'],
         ));
 
@@ -350,7 +346,6 @@ class Dashboard extends \Ease\Html\DivTag
             'class' => 'cz-dashboard-section cz-dashboard-summary',
         ]));
         $head = $section->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-dashboard-section-head']));
-        $head->addItem(new \Ease\Html\DivTag(_('Relationship'), ['class' => 'eyebrow']));
         $head->addItem(new \Ease\Html\H2Tag(_('With us')));
 
         $counts = $section->addItem(new \Ease\Html\DivTag(null, [

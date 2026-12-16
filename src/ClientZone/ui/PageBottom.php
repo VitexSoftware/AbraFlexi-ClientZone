@@ -75,18 +75,17 @@ class PageBottom extends \Ease\Html\FooterTag
         $logo = htmlspecialchars(\ClientZone\Branding::logo());
 
         $this->addItem(<<<HTML
-<svg class="topo" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M0 150C200 120 320 170 520 140S860 90 1060 130 1340 170 1440 140"/><path d="M0 170C220 145 330 190 540 160S880 115 1080 150 1350 190 1440 165"/><path d="M0 125C190 95 310 145 500 118S840 65 1040 105 1330 145 1440 115"/><path d="M0 100C180 72 300 120 480 95S820 42 1020 82 1320 120 1440 92"/></g></svg>
 <div class="foot-wrap">
   <div class="foot-top">
     <a class="brand" href="index.php"><img src="{$logo}" alt="" width="36" height="36"><span class="brand-name">{$brand}</span></a>
-    <span class="motto hand">{$versionLabel}</span>
+    <span class="motto">{$versionLabel}</span>
     <div class="social">
       <a class="icon-btn" href="https://github.com/VitexSoftware/AbraFlexi-ClientZone/" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
       <a class="icon-btn" href="https://vitexsoftware.cz/" aria-label="Vitex Software"><i class="fa-solid fa-globe"></i></a>
       <a class="icon-btn" href="https://spoje.net/" aria-label="Spoje.Net"><i class="fa-solid fa-network-wired"></i></a>
     </div>
   </div>
-  <div class="foot-cols" style="grid-template-columns: repeat(3, 1fr)">{$cols}</div>
+  <div class="foot-cols">{$cols}</div>
   <div class="foot-bottom">
     <span>{$copyright}</span>
     <a href="https://vitexsoftware.cz/">Vitex Software</a>

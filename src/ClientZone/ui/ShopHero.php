@@ -29,7 +29,6 @@ class ShopHero extends \Ease\Html\DivTag
         }
 
         $inner = $this->addItem(new \Ease\Html\DivTag(null, ['class' => 'page-hero-inner']));
-        $inner->addItem(new \Ease\Html\DivTag(_('Self-service portal'), ['class' => 'eyebrow']));
         $inner->addItem(new \Ease\Html\H1Tag(
             new \Ease\Html\SpanTag(\Ease\Shared::appName(), ['class' => 'grad']),
         ));
@@ -41,7 +40,7 @@ class ShopHero extends \Ease\Html\DivTag
         $actions = $inner->addItem(new \Ease\Html\DivTag(null, ['class' => 'page-hero-actions']));
         $actions->addItem(new \Ease\Html\ATag(
             '#catalog',
-            _('Browse catalog').' <span class="arrow">→</span>',
+            _('Browse catalog'),
             ['class' => 'btn btn-glow'],
         ));
 

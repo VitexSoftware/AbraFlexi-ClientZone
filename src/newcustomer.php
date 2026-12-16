@@ -188,7 +188,6 @@ $brand->addItem(new \Ease\Html\ImgTag(
     \Ease\Shared::appName(),
     ['width' => 56, 'height' => 56, 'class' => 'cz-auth-logo'],
 ));
-$brand->addItem(new \Ease\Html\DivTag(_('Account'), ['class' => 'eyebrow']));
 $brand->addItem(new \Ease\Html\H1Tag(_('Sign On')));
 
 $card->addItem(new ui\WizardSteps(Registration::steps($state), $step));
@@ -198,7 +197,7 @@ if ($step === Registration::STEP_DONE) {
         $sent ? sprintf(_('Confirmation link was sent to %s'), $emailAddress) : _('Registration failed'),
         ['class' => 'dim'],
     ));
-    $card->addItem(new \Ease\Html\ATag('login.php', _('Sign In').' <span class="arrow">→</span>', ['class' => 'btn btn-glow btn-lg w-100']));
+    $card->addItem(new \Ease\Html\ATag('login.php', _('Sign In'), ['class' => 'btn btn-glow btn-lg w-100']));
 } else {
     $form = $card->addItem(new \Ease\TWB5\Form([
         'name' => 'create_account', 'action' => 'newcustomer.php', 'method' => 'POST', 'class' => 'cz-auth-form',
@@ -249,7 +248,7 @@ if ($step === Registration::STEP_DONE) {
         $label = Registration::mustVerify($state) ? _('Send confirmation link') : _('Singn On');
     }
 
-    $buttons->addItem(new \Ease\Html\ButtonTag($label.' <span class="arrow">→</span>', ['type' => 'submit', 'class' => 'btn btn-glow btn-lg flex-grow-1']));
+    $buttons->addItem(new \Ease\Html\ButtonTag($label, ['type' => 'submit', 'class' => 'btn btn-glow btn-lg flex-grow-1']));
     $form->addItem($buttons);
 }
 

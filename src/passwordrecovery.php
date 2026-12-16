@@ -71,7 +71,6 @@ $brand->addItem(new \Ease\Html\ImgTag(
     \Ease\Shared::appName(),
     ['width' => 56, 'height' => 56, 'class' => 'cz-auth-logo'],
 ));
-$brand->addItem(new \Ease\Html\DivTag(_('Account'), ['class' => 'eyebrow']));
 $brand->addItem(new \Ease\Html\H1Tag(_('Lost password recovery')));
 
 if (!$success) {
@@ -96,7 +95,7 @@ if (!$success) {
         'autocomplete' => 'email',
     ]));
     $form->addItem(new \Ease\Html\DivTag(
-        new \Ease\Html\ButtonTag(_('Send New Password').' <span class="arrow">→</span>', [
+        new \Ease\Html\ButtonTag(_('Send New Password'), [
             'type' => 'submit',
             'class' => 'btn btn-glow btn-lg w-100',
         ]),
@@ -115,7 +114,7 @@ if (!$success) {
     ));
     $card->addItem(new \Ease\Html\ATag(
         'login.php?email='.urlencode($userEmail),
-        _('Sign In').' <span class="arrow">→</span>',
+        _('Sign In'),
         ['class' => 'btn btn-glow btn-lg w-100'],
     ));
 }

@@ -100,7 +100,6 @@ if ($displayName === '') {
 $oPage->addToHeader(new ui\PageTop(_('My Contact')));
 
 $intro = new \Ease\Html\DivTag(null, ['class' => 'cz-section-intro mb-3']);
-$intro->addItem(new \Ease\Html\DivTag(_('Personal data'), ['class' => 'eyebrow']));
 $intro->addItem(new \Ease\Html\H2Tag(_('My contact details')));
 $intro->addItem(new \Ease\Html\PTag(
     _('Under GDPR you have the right to keep your personal data accurate and up to date. '

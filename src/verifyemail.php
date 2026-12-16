@@ -41,7 +41,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
         \Ease\Shared::appName(),
         ['width' => 56, 'height' => 56, 'class' => 'cz-auth-logo'],
     ));
-    $brand->addItem(new \Ease\Html\DivTag(_('Account'), ['class' => 'eyebrow']));
     $brand->addItem(new \Ease\Html\H1Tag(_('Confirm e-mail address')));
     $card->addItem(new \Ease\Html\PTag(
         sprintf(_('Confirm that %s is your address and finish the registration.'), htmlspecialchars((string) $data['email'])),
@@ -49,7 +48,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     ));
     $form = $card->addItem(new \Ease\TWB5\Form(['name' => 'verify_email', 'action' => 'verifyemail.php', 'method' => 'POST', 'class' => 'cz-auth-form']));
     $form->addItem(new \Ease\Html\InputHiddenTag('t', $token));
-    $form->addItem(new \Ease\Html\ButtonTag(_('Confirm e-mail address').' <span class="arrow">→</span>', ['type' => 'submit', 'class' => 'btn btn-glow btn-lg w-100']));
+    $form->addItem(new \Ease\Html\ButtonTag(_('Confirm e-mail address'), ['type' => 'submit', 'class' => 'btn btn-glow btn-lg w-100']));
 
     $oPage->container->addItem($wrap);
     $oPage->addItem(new ui\PageBottom());

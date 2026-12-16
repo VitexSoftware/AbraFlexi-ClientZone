@@ -16,7 +16,7 @@ class WebPage extends \Ease\TWB5\WebPage
     /**
      * Bump when css/vitex.css or js/vitex.js change, so browsers fetch the new version.
      */
-    public const ASSET_VERSION = '1.2.0';
+    public const ASSET_VERSION = '2.0.0';
 
     public string $bootstrapCSS = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
     public string $jqueryJavaScript = 'https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js';
@@ -40,12 +40,12 @@ class WebPage extends \Ease\TWB5\WebPage
         // Light/dark mode before first paint (dark is the default — same as v.s.cz).
         $this->head->addItem('<script>(function(){var t="dark";try{t=localStorage.getItem("vsTheme")||t}catch(e){}var d=document.documentElement;d.classList.add("js");d.setAttribute("data-theme",t);d.setAttribute("data-bs-theme",t)})()</script>');
         $this->head->addItem('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
-        $this->includeCss('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Caveat:wght@400;500&display=swap');
+        $this->includeCss('https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap');
         $this->includeCss('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css');
         $this->includeCss('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/v4-shims.min.css');
         $this->includeCss('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
 
-        $this->includeCSS('css/default.css');
+        $this->includeCSS('css/default.css?v='.self::ASSET_VERSION);
         $this->includeCss('css/vitex.css?v='.self::ASSET_VERSION);
         $this->includeJavaScript('js/vitex.js?v='.self::ASSET_VERSION);
 

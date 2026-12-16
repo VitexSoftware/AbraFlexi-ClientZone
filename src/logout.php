@@ -27,7 +27,7 @@ $card->addItem(new \Ease\Html\PTag(
 ));
 $card->addItem(new \Ease\Html\ATag(
     'login.php',
-    _('Sign In').' <span class="arrow">→</span>',
+    _('Sign In'),
     ['class' => 'btn btn-glow'],
 ));
 

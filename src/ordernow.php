@@ -32,7 +32,6 @@ if ($finished !== []) {
     $wrap = $oPage->container->addItem(new \Ease\Html\DivTag(null, [
         'class' => 'cz-order-result',
     ]));
-    $wrap->addItem(new \Ease\Html\DivTag(_('Checkout'), ['class' => 'eyebrow']));
     $wrap->addItem(new \Ease\Html\H1Tag(_('Order Accepted')));
 
     foreach ($finished as $document) {

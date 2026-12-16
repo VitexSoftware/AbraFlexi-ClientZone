@@ -82,6 +82,17 @@ $price->addItem(new \Ease\Html\SpanTag(
     ['class' => 'cz-price-sub'],
 ));
 
+// Order
+$isAnon = get_class(\Ease\Shared::user()) === 'Ease\Anonym';
+$order = $right->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-product-order']));
+$orderUrl = 'orderform.php?service='.$product['service'];
+$order->addItem(new \Ease\Html\ATag(
+    $isAnon ? 'login.php?backurl='.urlencode($orderUrl) : $orderUrl,
+    _('Order Now'),
+    ['class' => 'btn btn-primary btn-lg'],
+));
+$order->addItem(new \Ease\Html\ATag('index.php#catalog', _('Back to the catalog'), ['class' => 'btn btn-line btn-lg']));
+
 $right->addItem(new \Ease\Html\DivTag(
     '<strong>'.htmlspecialchars(BillingKind::label($kind)).'</strong><br>'.htmlspecialchars(BillingKind::explanation($kind, $unitName)),
     ['class' => 'alert alert-secondary'],
@@ -130,16 +141,6 @@ foreach ($facts as $name => $value) {
 }
 
 $right->addItem($details);
-
-// Order
-$isAnon = get_class(\Ease\Shared::user()) === 'Ease\Anonym';
-$orderUrl = 'orderform.php?service='.$product['service'];
-$right->addItem(new \Ease\Html\ATag(
-    $isAnon ? 'login.php?backurl='.urlencode($orderUrl) : $orderUrl,
-    _('Order Now').' <span class="arrow">→</span>',
-    ['class' => 'btn btn-primary btn-lg me-2'],
-));
-$right->addItem(new \Ease\Html\ATag('index.php#catalog', _('Back to the catalog'), ['class' => 'btn btn-line btn-lg']));
 
 $oPage->addItem(new ui\PageBottom());
 $oPage->draw();
