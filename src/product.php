@@ -31,6 +31,25 @@ $oPage->addToHeader(new ui\PageTop(htmlspecialchars($product['name'])));
 $kind = $product['kind'];
 $unitName = $product['unitName'];
 
+// Link preview: the product picture if it is a raster one (crawlers ignore SVG), else the shop picture
+$image = (new ProductImager($product['id']))->getProductImage('image');
+$mime = (string) key($image);
+$hasPicture = in_array($mime, ['image/jpeg', 'image/png', 'image/gif'], true)
+    && current($image) !== (string) file_get_contents(ProductImager::noImagePath());
+
+$oPage->addOpenGraph([
+    'type' => 'product',
+    'title' => $product['name'],
+    'description' => $product['description'] !== ''
+        ? $product['description']
+        : BillingKind::label($kind).' - '.ProductDetail::formatPrice($product['priceWithVat']),
+    'url' => ui\WebPage::absoluteUrl('product.php?kod='.rawurlencode($product['code'])),
+    'image' => ui\WebPage::absoluteUrl($hasPicture ? 'prdimg.php?type=image&id='.$product['id'] : 'images/og-shop.png'),
+    'og:image:alt' => $product['name'],
+    'product:price:amount' => number_format($product['priceWithVat'], 2, '.', ''),
+    'product:price:currency' => 'CZK',
+]);
+
 $row = $oPage->container->addItem(new \Ease\Html\DivTag(null, ['class' => 'row g-4 cz-product-detail']));
 
 // Picture

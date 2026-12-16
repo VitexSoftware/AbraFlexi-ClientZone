@@ -58,6 +58,61 @@ class WebPage extends \Ease\TWB5\WebPage
         $this->container->setTagClass('container-fluid page-content');
     }
 
+    /**
+     * Absolute address of a page or file of this shop: social network crawlers need one.
+     */
+    public static function absoluteUrl(string $path): string
+    {
+        $base = trim((string) \Ease\Shared::cfg('CLIENTZONE_URL', ''));
+
+        if ($base === '') {
+            $https = ($_SERVER['HTTPS'] ?? 'off') !== 'off' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+            $base = ($https ? 'https://' : 'http://').($_SERVER['HTTP_HOST'] ?? 'localhost')
+                .rtrim(\dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/\\.');
+        }
+
+        return rtrim($base, '/').'/'.ltrim($path, '/');
+    }
+
+    /**
+     * OpenGraph and Twitter Card tags: the preview shown when a link to the page is shared.
+     *
+     * @param array<string, string> $properties og:* without the prefix (title, description, url, image …);
+     *                                          keys containing a colon are used as they are
+     */
+    public function addOpenGraph(array $properties): void
+    {
+        $properties += [
+            'type' => 'website',
+            'site_name' => (string) \Ease\Shared::appName(),
+            'locale' => substr((string) (\Ease\Locale::$localeUsed ?? 'en_US'), 0, 5),
+        ];
+
+        // Descriptions come from AbraFlexi or the configuration: plain, short, single line text
+        $description = html_entity_decode(strip_tags($properties['description'] ?? ''), \ENT_QUOTES | \ENT_HTML5);
+        $properties['description'] = mb_strimwidth(trim((string) preg_replace('/\s+/u', ' ', $description)), 0, 200, '…');
+
+        foreach (array_filter($properties, static fn (string $value): bool => $value !== '') as $name => $value) {
+            $this->addMetaTag('property', str_contains($name, ':') ? $name : 'og:'.$name, $value);
+        }
+
+        $this->addMetaTag('name', 'twitter:card', 'summary_large_image');
+
+        foreach (['title', 'description', 'image'] as $name) {
+            if (($properties[$name] ?? '') !== '') {
+                $this->addMetaTag('name', 'twitter:'.$name, $properties[$name]);
+            }
+        }
+
+        if ($properties['description'] !== '') {
+            $this->addMetaTag('name', 'description', $properties['description']);
+        }
+
+        if (($properties['url'] ?? '') !== '') {
+            $this->head->addItem('<link rel="canonical" href="'.htmlspecialchars($properties['url'], \ENT_QUOTES).'">');
+        }
+    }
+
     public function addPageColumns(): void
     {
         $row = $this->container->addItem(new \Ease\Html\DivTag(null, ['class' => 'row g-3']));
@@ -99,5 +154,10 @@ class WebPage extends \Ease\TWB5\WebPage
     public function onlyForLogged($loginPage = 'login.php', $message = null)
     {
         return parent::onlyForLogged($loginPage.'?backurl='.urlencode($_SERVER['REQUEST_URI']), $message);
+    }
+
+    private function addMetaTag(string $attribute, string $name, string $content): void
+    {
+        $this->head->addItem('<meta '.$attribute.'="'.$name.'" content="'.htmlspecialchars($content, \ENT_QUOTES).'">');
     }
 }

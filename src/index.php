@@ -14,6 +14,15 @@ require_once 'includes/Init.php';
 
 $oPage->addToHeader(new ui\PageTop(\Ease\Shared::appName()));
 
+$oPage->addOpenGraph([
+    'title' => (string) \Ease\Shared::appName(),
+    'description' => ui\ShopHero::welcomeText(),
+    'url' => ui\WebPage::absoluteUrl('index.php'),
+    'image' => ui\WebPage::absoluteUrl('images/og-shop.png'),
+    'og:image:width' => '1200',
+    'og:image:height' => '630',
+]);
+
 // Marketing hero for guests only — customers use dashboard.php after login.
 if (!$oUser instanceof Customer) {
     $oPage->container->addItem(new ui\ShopHero());
