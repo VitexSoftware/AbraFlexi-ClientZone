@@ -41,6 +41,8 @@ class Configurator extends \Ease\Brick
         "REGISTER_USERNAME_IS_EMAIL" => 'boolean',
         "REGISTER_VERIFY_EMAIL" => 'boolean',
         "CLIENTZONE_URL" => 'string',
+        "LOGO_IMAGE" => 'string',
+        "HERO_IMAGE" => 'string',
         "REGISTRATION_SECRET" => 'string',
         "SHOW_PRICELIST" => 'boolean',
         "PROD_CAT" => 'string',

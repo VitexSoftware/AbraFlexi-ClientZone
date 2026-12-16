@@ -29,7 +29,7 @@ class BootstrapMenu extends \Ease\TWB5\Navbar
         $brand = '<b>'.htmlspecialchars($parts[0]).'</b>'
             .(isset($parts[1]) ? ' '.htmlspecialchars($parts[1]) : '');
         parent::__construct(
-            '<img src="images/clientzone-logo.svg" alt="" width="36" height="36" class="brand-logo">'
+            '<img src="'.htmlspecialchars(\ClientZone\Branding::logo()).'" alt="" width="36" height="36" class="brand-logo">'
             .'<span class="brand-name">'.$brand.'</span>',
             self::NAVBAR_ID,
             ['class' => 'site-header navbar-expand-lg fixed-top'],

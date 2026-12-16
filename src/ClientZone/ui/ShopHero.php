@@ -20,6 +20,14 @@ class ShopHero extends \Ease\Html\DivTag
     {
         parent::__construct(null, ['class' => 'page-hero cz-shop-hero']);
 
+        $image = \ClientZone\Branding::heroImage();
+
+        if ($image !== null) {
+            // An <img>, not a CSS url(): that would be resolved against the stylesheet's directory
+            $this->addTagClass('has-image');
+            $this->addItem(new \Ease\Html\ImgTag(htmlspecialchars($image), '', ['class' => 'page-hero-image']));
+        }
+
         $inner = $this->addItem(new \Ease\Html\DivTag(null, ['class' => 'page-hero-inner']));
         $inner->addItem(new \Ease\Html\DivTag(_('Self-service portal'), ['class' => 'eyebrow']));
         $inner->addItem(new \Ease\Html\H1Tag(

@@ -142,6 +142,9 @@ SHOW_PRICELIST="true"
 WELCOME_CS="Objednejte domény, VoIP kredit a hosting online — ihned, bez čekání na zpětný telefonát."
 WELCOME_EN="Order domains, VoIP credit and hosting online — instantly, without waiting for a callback."
 PROD_CAT="1"
+CLIENTZONE_URL="https://shop.example.com"
+LOGO_IMAGE="/etc/abraflexi-client-zone/logo.svg"
+HERO_IMAGE="/etc/abraflexi-client-zone/hero.jpg"
 EASE_LOGGER="syslog"
 EASE_EMAILTO="admin@example.com"
 ```
@@ -150,14 +153,39 @@ EASE_EMAILTO="admin@example.com"
 |------|--------|
 | `ALLOW_REGISTER` | Povolit registraci nových klientů |
 | `REGISTER_USERNAME_IS_EMAIL` | Přihlašovací jméno musí být shodné s e-mailem (výchozí `true`) |
-| `CLIENTZONE_URL` | Veřejná adresa aplikace pro odkazy v e-mailech, nutná pro ověření e-mailu |
+| `CLIENTZONE_URL` | Veřejná adresa aplikace pro odkazy v e-mailech a náhledy při sdílení, nutná pro ověření e-mailu |
 | `REGISTRATION_SECRET` | Náhodný tajný klíč (min. 32 znaků) pro odkazy k ověření e-mailu; balíček ho vygeneruje sám |
 | `REGISTER_VERIFY_EMAIL` | Při registraci ověřit e-mailovou schránku odkazem (výchozí `false`) |
 | `SHOW_PRICELIST` | Zobrazit katalog na úvodní stránce |
 | `WELCOME_<LL>` | Úvodní text na titulní stránce pro jazyk `LL` (`WELCOME_CS`, `WELCOME_DE`, …); fallback `WELCOME_EN`, pak výchozí text |
+| `LOGO_IMAGE` | Vlastní logo (hlavička, patička, přihlášení, ikona stránky): URL, cesta na webu nebo soubor na serveru (např. `/etc/abraflexi-client-zone/logo.svg`); výchozí logo Client Zone |
+| `HERO_IMAGE` | Obrázek úvodního bloku a náhledu při sdílení (doporučeno 1200×630 PNG/JPG), stejné možnosti zápisu; bez něj zůstane stylované pozadí |
 | `PROD_CAT` | ID větve ceníku |
 | `ABRAFLEXI_PASSWORD_HASH` | Hash hesel kontaktů (`sha256` / `plaintext` / prázdné) |
 | `SUPPRESS_EMAILS` | Potlačit odesílání e-mailů klientům |
+
+Vlastní logo a hero obrázek
+---------------------------
+
+`LOGO_IMAGE` a `HERO_IMAGE` jsou nepovinné, bez nich zůstane výchozí vzhled.
+Hodnota může být:
+
+* URL (`https://example.com/logo.png`),
+* cesta na webu (`images/logo.png`, `/branding/logo.png`),
+* absolutní cesta k souboru na serveru (PNG, JPG, GIF, SVG, WEBP), čitelnému
+  pro webový server; aplikace ho vydá přes `brandimage.php`. Soubory patří
+  mimo `/usr/share/abraflexi-clientzone`, např. do `/etc/abraflexi-client-zone/`.
+
+Pokud soubor neexistuje nebo nejde přečíst, použije se hodnota jako webová
+adresa a obrázek se nezobrazí. SVG sociální sítě v náhledu neumí, pro sdílení
+se pak použije výchozí `images/og-shop.png`.
+
+Náhledy při sdílení
+-------------------
+
+Úvodní stránka a detail produktu vypisují OpenGraph a Twitter Card tagy.
+Produkt se zobrazí se svým obrázkem, jinak s obrázkem shopu. Nastavte
+`CLIENTZONE_URL`, aby byly adresy v tazích správné i za reverzní proxy.
 
 Bezpečnost / role
 -----------------

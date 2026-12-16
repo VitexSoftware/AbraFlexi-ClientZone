@@ -44,7 +44,7 @@ $oPage->addOpenGraph([
         ? $product['description']
         : BillingKind::label($kind).' - '.ProductDetail::formatPrice($product['priceWithVat']),
     'url' => ui\WebPage::absoluteUrl('product.php?kod='.rawurlencode($product['code'])),
-    'image' => ui\WebPage::absoluteUrl($hasPicture ? 'prdimg.php?type=image&id='.$product['id'] : 'images/og-shop.png'),
+    'image' => ui\WebPage::absoluteUrl($hasPicture ? 'prdimg.php?type=image&id='.$product['id'] : Branding::shareImage()),
     'og:image:alt' => $product['name'],
     'product:price:amount' => number_format($product['priceWithVat'], 2, '.', ''),
     'product:price:currency' => 'CZK',

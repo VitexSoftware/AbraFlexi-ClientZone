@@ -16,7 +16,7 @@ class WebPage extends \Ease\TWB5\WebPage
     /**
      * Bump when css/vitex.css or js/vitex.js change, so browsers fetch the new version.
      */
-    public const ASSET_VERSION = '1.1.1';
+    public const ASSET_VERSION = '1.2.0';
 
     public string $bootstrapCSS = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
     public string $jqueryJavaScript = 'https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js';
@@ -49,8 +49,9 @@ class WebPage extends \Ease\TWB5\WebPage
         $this->includeCss('css/vitex.css?v='.self::ASSET_VERSION);
         $this->includeJavaScript('js/vitex.js?v='.self::ASSET_VERSION);
 
-        $this->head->addItem('<link rel="shortcut icon" type="image/svg+xml" href="images/logo.png">');
-        $this->head->addItem('<link rel="apple-touch-icon-precomposed" type="image/svg+xml" href="images/logo.png">');
+        $icon = htmlspecialchars(\ClientZone\Branding::icon());
+        $this->head->addItem('<link rel="shortcut icon" href="'.$icon.'">');
+        $this->head->addItem('<link rel="apple-touch-icon-precomposed" href="'.$icon.'">');
         $this->head->addItem('<meta name="theme-color" content="#1d1440">');
 
         $this->body->setTagID('page-top');
@@ -63,12 +64,21 @@ class WebPage extends \Ease\TWB5\WebPage
      */
     public static function absoluteUrl(string $path): string
     {
+        if (preg_match('#^https?://#i', $path) === 1) {
+            return $path;
+        }
+
         $base = trim((string) \Ease\Shared::cfg('CLIENTZONE_URL', ''));
 
         if ($base === '') {
             $https = ($_SERVER['HTTPS'] ?? 'off') !== 'off' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
             $base = ($https ? 'https://' : 'http://').($_SERVER['HTTP_HOST'] ?? 'localhost')
                 .rtrim(\dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/\\.');
+        }
+
+        // A path from the root of the web does not belong under the application's directory
+        if (str_starts_with($path, '/')) {
+            $base = (string) preg_replace('#^(https?://[^/]+).*$#i', '$1', $base);
         }
 
         return rtrim($base, '/').'/'.ltrim($path, '/');

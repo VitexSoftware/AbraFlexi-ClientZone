@@ -37,7 +37,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     $card = $wrap->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-auth-card']));
     $brand = $card->addItem(new \Ease\Html\DivTag(null, ['class' => 'cz-auth-brand']));
     $brand->addItem(new \Ease\Html\ImgTag(
-        'images/clientzone-logo.svg',
+        \ClientZone\Branding::logo(),
         \Ease\Shared::appName(),
         ['width' => 56, 'height' => 56, 'class' => 'cz-auth-logo'],
     ));
