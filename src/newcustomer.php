@@ -50,7 +50,7 @@ if ($posted && $action === Registration::STEP_EMAIL) {
         $state = $found['state'];
 
         if ($state === Registration::STATE_TAKEN) {
-            $oPage->addStatusMessage(sprintf(_('Mail address %s is allready registered'), $emailAddress), 'warning');
+            $oPage->addStatusMessage(sprintf(_('Mail address %s is allready registered'), \htmlspecialchars($emailAddress, \ENT_QUOTES)), 'warning');
         } elseif ($state === Registration::STATE_AMBIGUOUS) {
             $oPage->addStatusMessage(_('This e-mail address belongs to more companies, please contact us'), 'warning');
         } else {
@@ -127,7 +127,7 @@ if ($posted && $action === Registration::STEP_EMAIL) {
                     } elseif (!Registration::tokenSecretConfigured()) {
                         $oPage->addStatusMessage(_('REGISTRATION_SECRET is not configured, confirmation e-mail cannot be sent'), 'error');
                     } elseif (Registration::sendVerification($emailAddress, Registration::makeToken($data), $baseUrl)) {
-                        $oPage->addStatusMessage(sprintf(_('Confirmation link was sent to %s'), $emailAddress), 'success');
+                        $oPage->addStatusMessage(sprintf(_('Confirmation link was sent to %s'), \htmlspecialchars($emailAddress, \ENT_QUOTES)), 'success');
                         $step = Registration::STEP_DONE;
                         $sent = true;
                     } else {
@@ -194,7 +194,7 @@ $card->addItem(new ui\WizardSteps(Registration::steps($state), $step));
 
 if ($step === Registration::STEP_DONE) {
     $card->addItem(new \Ease\Html\PTag(
-        $sent ? sprintf(_('Confirmation link was sent to %s'), $emailAddress) : _('Registration failed'),
+        $sent ? sprintf(_('Confirmation link was sent to %s'), \htmlspecialchars($emailAddress, \ENT_QUOTES)) : _('Registration failed'),
         ['class' => 'dim'],
     ));
     $card->addItem(new \Ease\Html\ATag('login.php', _('Sign In'), ['class' => 'btn btn-glow btn-lg w-100']));

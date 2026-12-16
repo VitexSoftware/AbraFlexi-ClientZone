@@ -167,14 +167,14 @@ class OrderItem extends \AbraFlexi\RW
             $code = (string) ($this->getDataValue('kod') ?? '');
 
             if ($catalogOnly && !$this->plugins[$service]->sells($code)) {
-                $this->addStatusMessage(sprintf(_('Product with code %s does not exist'), $code), 'warning');
+                $this->addStatusMessage(sprintf(_('Product with code %s does not exist'), \htmlspecialchars($code, \ENT_QUOTES)), 'warning');
 
                 return false;
             }
         } elseif (isset($this->plugins[$service])) {
             $code = urlencode((string) $this->plugins[$service]->productCode);
         } else {
-            $this->addStatusMessage(sprintf(_('Unknown service %s'), $service), 'warning');
+            $this->addStatusMessage(sprintf(_('Unknown service %s'), \htmlspecialchars($service, \ENT_QUOTES)), 'warning');
 
             return false;
         }
@@ -191,7 +191,7 @@ class OrderItem extends \AbraFlexi\RW
             return true;
         }
 
-        $this->addStatusMessage(sprintf(_('Product with code %s does not exist'), $code), 'warning');
+        $this->addStatusMessage(sprintf(_('Product with code %s does not exist'), \htmlspecialchars($code, \ENT_QUOTES)), 'warning');
 
         return false;
     }

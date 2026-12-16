@@ -17,7 +17,8 @@ if (!is_object($oUser)) {
 }
 
 $login = trim((string) $oPage->getRequestValue('email'));
-if ($login !== '') {
+// A link with ?email= only fills the field in; signing in takes a sent form.
+if ($login !== '' && $oPage->isPosted()) {
     $credentials = array_merge($_POST, [
         'email' => $login,
         'password' => trim((string) ($_POST['password'] ?? '')),
