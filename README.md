@@ -175,6 +175,8 @@ Hodnota může být:
 * absolutní cesta k souboru na serveru (PNG, JPG, GIF, SVG, WEBP), čitelnému
   pro webový server; aplikace ho vydá přes `brandimage.php`. Soubory patří
   mimo `/usr/share/abraflexi-clientzone`, např. do `/etc/abraflexi-client-zone/`.
+  Adresář musí být povolen v `open_basedir` (viz konfigurace Apache z balíčku),
+  jinak PHP soubor neuvidí a obrázek se nenačte.
 
 Pokud soubor neexistuje nebo nejde přečíst, použije se hodnota jako webová
 adresa a obrázek se nezobrazí. SVG sociální sítě v náhledu neumí, pro sdílení
