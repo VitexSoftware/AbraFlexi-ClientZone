@@ -104,10 +104,12 @@ class BootstrapMenu extends \Ease\TWB5\Navbar
             'id'    => 'status-messages',
             'title' => _('Click to hide messages'),
         ]);
+        parent::draw();
+
+        // Below the fixed header, not inside it: a long message must not stretch the bar.
         if (!$messagesBlock->isEmpty()) {
-            $this->addItem($messagesBlock);
+            $messagesBlock->draw();
             \Ease\Shared::logger()->cleanMessages();
         }
-        parent::draw();
     }
 }
