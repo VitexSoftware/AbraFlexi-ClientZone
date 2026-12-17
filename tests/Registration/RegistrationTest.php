@@ -40,6 +40,7 @@ final class RegistrationTest extends TestCase
     /**
      * @dataProvider flagValues
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('flagValues')]
     public function testFlagsAreParsed(string $value, bool $expected): void
     {
         putenv('REGISTER_USERNAME_IS_EMAIL='.$value);
